@@ -32,7 +32,19 @@ def test_invalid_learning_rate():
 
 @pytest.mark.parametrize("learning_rate", [float("nan"), float("inf"), float("-inf")])
 def test_non_finite_learning_rate(learning_rate):
-    with pytest.raises(ValueError, match="finite and positive"):
+    with pytest.raises(ValueError, match="finite positive number"):
+        ModelConfig(
+            model_name="NeuralNetwork",
+            learning_rate=learning_rate,
+            epochs=50,
+            batch_size=32,
+            optimizer="Adam"
+        )
+
+
+@pytest.mark.parametrize("learning_rate", [True, False, "0.001", None, 1 + 2j])
+def test_invalid_learning_rate_type(learning_rate):
+    with pytest.raises(ValueError, match="finite positive number"):
         ModelConfig(
             model_name="NeuralNetwork",
             learning_rate=learning_rate,

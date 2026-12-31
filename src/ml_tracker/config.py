@@ -17,8 +17,16 @@ class ModelConfig:
         if not self.optimizer.strip():
                     raise ValueError("Optimizer cannot be empty")
 
-        if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
-            raise ValueError("Learning rate must be finite and positive")
+        if (
+            isinstance(self.learning_rate, bool)
+            or not isinstance(self.learning_rate, (int, float))
+            or (
+                isinstance(self.learning_rate, float)
+                and not math.isfinite(self.learning_rate)
+            )
+            or self.learning_rate <= 0
+        ):
+            raise ValueError("Learning rate must be a finite positive number")
 
         if (
             isinstance(self.epochs, bool)
